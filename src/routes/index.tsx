@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plane, Settings, ArrowLeftRight, CalendarDays, ChevronDown, Menu } from "lucide-react";
+import { Plane, Settings, Menu } from "lucide-react";
+import { FlightForm } from "@/components/flight-form";
 import logo from "@/assets/logo.png.asset.json";
 import s1 from "@/assets/slide_3157.jpg.asset.json";
 import i1 from "@/assets/info_3146.jpg.asset.json";
@@ -13,6 +14,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Air Thanlwin — Safe Wings to Fly" },
       { name: "description", content: "Book Air Thanlwin domestic flights in Myanmar." },
+      { property: "og:title", content: "Air Thanlwin — Safe Wings to Fly" },
+      { property: "og:description", content: "Book Air Thanlwin domestic flights in Myanmar." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -104,45 +109,7 @@ function Index() {
             <button className="w-full rounded-full border border-foreground bg-brand-magenta py-2 font-bold">Search</button>
           </div>
         ) : (
-        <div className="space-y-3 rounded-b-md rounded-tr-md bg-brand-lime px-4 pb-4 pt-4 shadow-md">
-          <div className="flex justify-center gap-2">
-            {["One way", "Round trip", "Multi city"].map((t) => (
-              <button key={t} className="rounded-md bg-brand-magenta px-3 py-1 text-xs text-foreground">
-                {t}
-              </button>
-            ))}
-          </div>
-          <div className="relative grid grid-cols-2 bg-background">
-            <div className="border-r p-3">
-              <p className="text-xs text-muted-foreground">Departure</p>
-              <input placeholder="Airport or country" className="w-full bg-transparent text-sm outline-hidden" />
-            </div>
-            <div className="p-3 pl-4">
-              <p className="text-xs text-muted-foreground">Arrival</p>
-              <input placeholder="Airport or country" className="w-full bg-transparent text-sm outline-hidden" />
-            </div>
-            <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-lime/70">
-              <ArrowLeftRight className="h-4 w-4" />
-            </span>
-          </div>
-          <div className="bg-background p-3">
-            <p className="text-xs text-muted-foreground">Outbound</p>
-            <div className="flex items-center gap-12">
-              <span className="font-bold">01/12/2026</span>
-              <CalendarDays className="h-5 w-5" />
-            </div>
-          </div>
-          <div className="bg-background p-3">
-            <p className="text-xs text-muted-foreground">1 Adult, 0 Infant, 0 Children</p>
-            <div className="flex items-center justify-between">
-              <span>1 passenger</span>
-              <ChevronDown className="h-5 w-5" />
-            </div>
-          </div>
-          <button className="w-full rounded-full border border-foreground bg-brand-magenta py-2 font-bold">
-            Search
-          </button>
-        </div>
+          <FlightForm />
         )}
       </section>
 

@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep flight trip-mode presentation in a shared FlightForm with reusable airport and date rows, so the three layouts stay consistent without adding booking-service logic.
