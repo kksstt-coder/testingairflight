@@ -3,6 +3,10 @@ import { useState } from "react";
 import { Plane, Settings, ArrowLeftRight, CalendarDays, ChevronDown, Menu } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
 import s1 from "@/assets/slide_3157.jpg.asset.json";
+import i1 from "@/assets/info_3146.jpg.asset.json";
+import i2 from "@/assets/info_3147.jpg.asset.json";
+import i3 from "@/assets/info_3148.jpg.asset.json";
+import i4 from "@/assets/info_3149.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -141,6 +145,28 @@ function Index() {
         </div>
         )}
       </section>
+
+      <section className="mt-40 bg-linear-to-r from-[#c8d82a] via-[#a3a61c] to-[#e46a3e] px-10 py-16 text-white">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="text-3xl font-bold leading-tight md:text-4xl">Welcome to Air Thanlwin</h2>
+          <p className="mt-4 text-justify text-lg leading-relaxed">
+            Air Thanlwin Holding Ltd. was founded in February 2014, and boasts a remarkable safety record of many years without a single accident or incident. In a journey spanning nearly four years, Air Thanlwin made a strategic decision in 2019 to redefine its brand identity.{" "}
+            <span className="text-foreground">read more</span>
+          </p>
+        </div>
+      </section>
+
+      <div className="bg-[#f4ecec] px-10 pb-20 pt-24">
+        <div className="mx-auto max-w-2xl space-y-14">
+          {[{ img: i1, alt: "Passenger notice" }, { img: i2, alt: "Online booking" }, { img: i3, alt: "Checked baggage for Myitkyina" }].map(({ img, alt }) => (
+            <img key={alt} src={img.url} alt={alt} loading="lazy" className="w-full shadow-[10px_10px_0_rgba(0,0,0,0.12)]" />
+          ))}
+          <h2 className="pt-16 text-center text-4xl font-bold text-foreground/80">ATL Information</h2>
+          <img src={i4.url} alt="ATL Information" loading="lazy" className="mx-auto w-[88%] shadow-[10px_10px_0_rgba(0,0,0,0.12)]" />
+          <h2 className="text-center text-4xl font-bold text-foreground/80">Website Booking Procedure</h2>
+          <div className="flex aspect-video w-full items-center justify-center bg-foreground/80 text-background">Video</div>
+        </div>
+      </div>
     </div>
   );
 }
