@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { Plane, Settings, ArrowLeftRight, CalendarDays, ChevronDown, Menu } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
 import s1 from "@/assets/slide_3157.jpg.asset.json";
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [tab, setTab] = useState<"flights" | "booking">("flights");
+  const [mode, setMode] = useState<"reservation" | "ticket">("reservation");
   return (
     <div className="min-h-screen bg-background">
       <div className="border-b px-4 py-3 md:px-10">
@@ -56,15 +59,47 @@ function Index() {
 
       <section className="mx-auto max-w-md px-10 py-16">
         <div className="flex">
-          <div className="flex w-1/2 flex-col items-center gap-1 rounded-t-md bg-brand-lime py-4 text-sm font-bold">
+          <button
+            onClick={() => setTab("flights")}
+            className={`flex w-1/2 flex-col items-center gap-1 rounded-t-md py-4 text-sm font-bold ${tab === "flights" ? "bg-brand-lime" : ""}`}
+          >
             <Plane className="h-5 w-5 fill-current" />
             FLIGHTS
-          </div>
-          <div className="flex w-1/2 flex-col items-center gap-1 py-4 text-sm font-bold">
+          </button>
+          <button
+            onClick={() => setTab("booking")}
+            className={`flex w-1/2 flex-col items-center gap-1 rounded-t-md py-4 text-sm font-bold ${tab === "booking" ? "bg-muted" : ""}`}
+          >
             <Settings className="h-5 w-5 text-muted-foreground" />
             YOUR BOOKING
-          </div>
+          </button>
         </div>
+        {tab === "booking" ? (
+          <div className="space-y-4 rounded-b-md rounded-tl-md bg-muted px-4 py-5 shadow-md">
+            <div className="flex justify-center gap-3">
+              {([["reservation", "Reservation number"], ["ticket", "Ticket Number"]] as const).map(([k, t]) => (
+                <button
+                  key={k}
+                  onClick={() => setMode(k)}
+                  className={`rounded-md border px-3 py-1 text-xs ${mode === k ? "border-muted-foreground bg-muted-foreground text-background" : "border-muted-foreground text-muted-foreground"}`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 bg-background">
+              <div className="border-r p-3">
+                <p className="text-xs text-muted-foreground">{mode === "reservation" ? "Reservation number" : "Ticket Number"}</p>
+                <input placeholder={mode === "reservation" ? "00123A" : "0123456789123"} className="w-full min-w-0 bg-transparent text-sm outline-hidden" />
+              </div>
+              <div className="p-3">
+                <p className="text-xs text-muted-foreground">Last name</p>
+                <input placeholder="NAME" className="w-full min-w-0 bg-transparent text-sm outline-hidden" />
+              </div>
+            </div>
+            <button className="w-full rounded-full border border-foreground bg-brand-magenta py-2 font-bold">Search</button>
+          </div>
+        ) : (
         <div className="space-y-3 rounded-b-md rounded-tr-md bg-brand-lime px-4 pb-4 pt-4 shadow-md">
           <div className="flex justify-center gap-2">
             {["One way", "Round trip", "Multi city"].map((t) => (
@@ -104,6 +139,7 @@ function Index() {
             Search
           </button>
         </div>
+        )}
       </section>
     </div>
   );
