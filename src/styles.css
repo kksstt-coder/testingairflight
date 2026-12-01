@@ -154,3 +154,12 @@
     color: var(--color-foreground);
   }
 }
+
+:root {
+  --brand-lime: oklch(0.86 0.2 118);
+  --brand-magenta: oklch(0.6 0.24 330);
+}
+@theme inline {
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-magenta: var(--brand-magenta);
+}
