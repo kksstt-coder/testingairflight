@@ -164,7 +164,7 @@ function Index() {
           <h2 className="pt-16 text-center text-4xl font-bold text-foreground/80">ATL Information</h2>
           <img src={i4.url} alt="ATL Information" loading="lazy" className="mx-auto w-[88%] shadow-[10px_10px_0_rgba(0,0,0,0.12)]" />
           <h2 className="text-center text-4xl font-bold text-foreground/80">Website Booking Procedure</h2>
-          <div className="flex aspect-video w-full items-center justify-center bg-foreground/80 text-background">Video</div>
+          <iframe src="https://www.youtube.com/embed/U7JmtO61jNE" title="Website Booking Procedure" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="aspect-video w-full" />
         </div>
       </div>
     </div>
