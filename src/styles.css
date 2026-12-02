@@ -163,6 +163,8 @@
   --flight-placeholder: oklch(0.52 0 0);
   --flight-date-label: oklch(0.65 0 0);
   --booking-summary: oklch(0.955 0.025 225);
+  --booking-header: oklch(0.9 0 0);
+  --booking-header-border: oklch(0.78 0 0);
   --booking-status: oklch(0.72 0.16 145);
   --booking-status-foreground: oklch(1 0 0);
   --booking-flight: oklch(0.59 0.13 325);
@@ -177,6 +179,8 @@
   --flight-label: oklch(0.8 0 0);
   --flight-placeholder: oklch(0.75 0 0);
   --flight-date-label: oklch(0.7 0 0);
+  --booking-header: oklch(0.25 0 0);
+  --booking-header-border: oklch(0.4 0 0);
 }
 @theme inline {
   --color-brand-lime: var(--brand-lime);
@@ -186,6 +190,8 @@
   --color-flight-placeholder: var(--flight-placeholder);
   --color-flight-date-label: var(--flight-date-label);
   --color-booking-summary: var(--booking-summary);
+  --color-booking-header: var(--booking-header);
+  --color-booking-header-border: var(--booking-header-border);
   --color-booking-status: var(--booking-status);
   --color-booking-status-foreground: var(--booking-status-foreground);
   --color-booking-flight: var(--booking-flight);
