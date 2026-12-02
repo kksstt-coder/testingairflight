@@ -162,6 +162,15 @@
   --flight-label: oklch(0.48 0 0);
   --flight-placeholder: oklch(0.52 0 0);
   --flight-date-label: oklch(0.65 0 0);
+  --booking-summary: oklch(0.955 0.025 225);
+  --booking-status: oklch(0.72 0.16 145);
+  --booking-status-foreground: oklch(1 0 0);
+  --booking-flight: oklch(0.59 0.13 325);
+  --booking-flight-details: oklch(0.95 0 0);
+  --booking-error: oklch(0.79 0.06 15);
+  --booking-error-foreground: oklch(1 0 0);
+  --booking-fare: oklch(0.61 0.03 240);
+  --booking-taxes: oklch(0.61 0.09 85);
 }
 .dark {
   --flight-ink: oklch(0.95 0 0);
@@ -176,4 +185,13 @@
   --color-flight-label: var(--flight-label);
   --color-flight-placeholder: var(--flight-placeholder);
   --color-flight-date-label: var(--flight-date-label);
+  --color-booking-summary: var(--booking-summary);
+  --color-booking-status: var(--booking-status);
+  --color-booking-status-foreground: var(--booking-status-foreground);
+  --color-booking-flight: var(--booking-flight);
+  --color-booking-flight-details: var(--booking-flight-details);
+  --color-booking-error: var(--booking-error);
+  --color-booking-error-foreground: var(--booking-error-foreground);
+  --color-booking-fare: var(--booking-fare);
+  --color-booking-taxes: var(--booking-taxes);
 }

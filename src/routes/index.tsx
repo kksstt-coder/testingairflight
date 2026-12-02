@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Plane, Settings, Menu } from "lucide-react";
 import { FlightForm } from "@/components/flight-form";
+import { BookingSearch } from "@/components/booking-search";
 import logo from "@/assets/logo.png.asset.json";
 import s1 from "@/assets/slide_3157.jpg.asset.json";
 import i1 from "@/assets/info_3146.jpg.asset.json";
@@ -25,7 +26,6 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [tab, setTab] = useState<"flights" | "booking">("flights");
-  const [mode, setMode] = useState<"reservation" | "ticket">("reservation");
   return (
     <div className="min-h-screen bg-background">
       <div className="border-b px-4 py-3 md:px-10">
@@ -83,34 +83,7 @@ function Index() {
             YOUR BOOKING
           </button>
         </div>
-        {tab === "booking" ? (
-          <div className="space-y-4 rounded-b-md rounded-tl-md bg-muted px-4 py-5 shadow-md">
-            <div className="flex justify-center gap-3">
-              {([["reservation", "Reservation number"], ["ticket", "Ticket Number"]] as const).map(([k, t]) => (
-                <button
-                  key={k}
-                  onClick={() => setMode(k)}
-                  className={`rounded-md border px-3 py-1 text-xs ${mode === k ? "border-muted-foreground bg-muted-foreground text-background" : "border-muted-foreground text-muted-foreground"}`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <div className="grid grid-cols-2 bg-background">
-              <div className="border-r p-3">
-                <p className="text-xs text-muted-foreground">{mode === "reservation" ? "Reservation number" : "Ticket Number"}</p>
-                <input placeholder={mode === "reservation" ? "00123A" : "0123456789123"} className="w-full min-w-0 bg-transparent text-sm outline-hidden" />
-              </div>
-              <div className="p-3">
-                <p className="text-xs text-muted-foreground">Last name</p>
-                <input placeholder="NAME" className="w-full min-w-0 bg-transparent text-sm outline-hidden" />
-              </div>
-            </div>
-            <button className="w-full rounded-full border border-foreground bg-brand-magenta py-2 font-bold">Search</button>
-          </div>
-        ) : (
-          <FlightForm />
-        )}
+        {tab === "booking" ? <BookingSearch /> : <FlightForm />}
       </section>
 
       <section className="mt-40 bg-linear-to-r from-[#c8d82a] via-[#a3a61c] to-[#e46a3e] px-10 py-16 text-white">
