@@ -1,0 +1,58 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { fallback, zodValidator } from "@tanstack/zod-adapter";
+import { z } from "zod";
+
+import { BookingResult } from "@/components/booking-result";
+import { findDemoBooking, type BookingMode } from "@/lib/booking-search";
+
+const bookingResultSearchSchema = z.object({
+  mode: fallback(z.string(), "reservation").default("reservation"),
+  number: fallback(z.string(), "").default(""),
+  lastName: fallback(z.string(), "").default(""),
+});
+
+export const Route = createFileRoute("/booking-result")({
+  validateSearch: zodValidator(bookingResultSearchSchema),
+  loaderDeps: ({ search }) => ({
+    mode: search["mode"],
+    number: search["number"],
+    lastName: search["lastName"],
+  }),
+  loader: ({ deps }) => {
+    const mode: BookingMode = deps.mode === "ticket" ? "ticket" : "reservation";
+    return findDemoBooking({ mode, number: deps.number, lastName: deps.lastName });
+  },
+  head: () => ({
+    meta: [
+      { title: "Your Booking Result — Air Thanlwin" },
+      { name: "description", content: "View your Air Thanlwin booking, flight and passenger details." },
+      { property: "og:title", content: "Your Booking Result — Air Thanlwin" },
+      { property: "og:description", content: "View your Air Thanlwin booking, flight and passenger details." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: BookingResultPage,
+});
+
+function BookingResultPage() {
+  const booking = Route.useLoaderData();
+
+  return (
+    <main className="min-h-screen bg-background px-4 py-8 md:px-10">
+      <div className="mx-auto max-w-md">
+        {booking ? (
+          <BookingResult booking={booking} />
+        ) : (
+          <section className="rounded-xl border border-booking-error bg-booking-error/20 px-6 py-10 text-center">
+            <h1 className="text-2xl font-bold">Booking not found</h1>
+            <p className="mt-3 text-sm text-muted-foreground">Check your reservation number and last name, then search again.</p>
+            <Link to="/" className="mt-6 inline-flex rounded-full bg-brand-magenta px-6 py-2 font-bold">
+              Back to Your Booking
+            </Link>
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}
