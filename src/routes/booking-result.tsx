@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { BookingResult } from "@/components/booking-result";
 import logo from "@/assets/logo.png.asset.json";
-import { findDemoBooking, type BookingMode } from "@/lib/booking-search";
+import { lookupBooking } from "@/lib/booking.functions";
 
 const bookingResultSearchSchema = z.object({
   mode: fallback(z.string(), "reservation").default("reservation"),
@@ -20,8 +20,9 @@ export const Route = createFileRoute("/booking-result")({
     lastName: search["lastName"],
   }),
   loader: ({ deps }) => {
-    const mode: BookingMode = deps.mode === "ticket" ? "ticket" : "reservation";
-    return findDemoBooking({ mode, number: deps.number, lastName: deps.lastName });
+    const mode = deps.mode === "ticket" ? ("ticket" as const) : ("reservation" as const);
+    if (!deps.number.trim() || !deps.lastName.trim()) return null;
+    return lookupBooking({ data: { mode, number: deps.number, lastName: deps.lastName } }).catch(() => null);
   },
   head: () => ({
     meta: [

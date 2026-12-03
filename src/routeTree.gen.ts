@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Adminlogin007RouteImport } from './routes/adminlogin-007'
 import { Route as BookingResultRouteImport } from './routes/booking-result'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Adminlogin007Route = Adminlogin007RouteImport.update({
+  id: '/adminlogin-007',
+  path: '/adminlogin-007',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookingResultRoute = BookingResultRouteImport.update({
@@ -25,27 +31,31 @@ const BookingResultRoute = BookingResultRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adminlogin-007': typeof Adminlogin007Route
   '/booking-result': typeof BookingResultRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adminlogin-007': typeof Adminlogin007Route
   '/booking-result': typeof BookingResultRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adminlogin-007': typeof Adminlogin007Route
   '/booking-result': typeof BookingResultRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/booking-result'
+  fullPaths: '/' | '/adminlogin-007' | '/booking-result'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/booking-result'
-  id: '__root__' | '/' | '/booking-result'
+  to: '/' | '/adminlogin-007' | '/booking-result'
+  id: '__root__' | '/' | '/adminlogin-007' | '/booking-result'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Adminlogin007Route: typeof Adminlogin007Route
   BookingResultRoute: typeof BookingResultRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adminlogin-007': {
+      id: '/adminlogin-007'
+      path: '/adminlogin-007'
+      fullPath: '/adminlogin-007'
+      preLoaderRoute: typeof Adminlogin007RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/booking-result': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Adminlogin007Route: Adminlogin007Route,
   BookingResultRoute: BookingResultRoute,
 }
 export const routeTree = rootRouteImport

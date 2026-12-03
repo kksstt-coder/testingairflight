@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { X } from "lucide-react";
 
-import { findDemoBooking, validateBookingSearch, type BookingMode, type BookingSearchErrors } from "@/lib/booking-search";
+import { lookupBooking } from "@/lib/booking.functions";
+import { validateBookingSearch, type BookingMode, type BookingSearchErrors } from "@/lib/booking-search";
 
 function FieldError({ id, message, onDismiss }: { id: string; message: string; onDismiss: () => void }) {
   return (
@@ -26,6 +28,8 @@ export function BookingSearch() {
   const [lastName, setLastName] = useState("");
   const [errors, setErrors] = useState<BookingSearchErrors>({});
   const [notFound, setNotFound] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const lookup = useServerFn(lookupBooking);
 
   function changeMode(nextMode: BookingMode) {
     setMode(nextMode);
@@ -54,7 +58,7 @@ export function BookingSearch() {
     setNotFound(false);
   }
 
-  function submitSearch(event: React.FormEvent<HTMLFormElement>) {
+  async function submitSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const parsed = validateBookingSearch({ mode, number, lastName });
     if (!parsed.success) {
@@ -64,7 +68,9 @@ export function BookingSearch() {
     }
 
     setErrors({});
-    const found = findDemoBooking(parsed.data);
+    setSearching(true);
+    const found = await lookup({ data: parsed.data }).catch(() => null);
+    setSearching(false);
     if (!found) {
       setNotFound(true);
       return;
@@ -85,7 +91,7 @@ export function BookingSearch() {
   const numberPlaceholder = mode === "reservation" ? "00123A" : "0123456789123";
 
   return (
-    <form noValidate onSubmit={submitSearch} className="space-y-4 rounded-b-md rounded-tl-md bg-muted px-4 py-5 shadow-md">
+    <form noValidate onSubmit={(event) => void submitSearch(event)} className="space-y-4 rounded-b-md rounded-tl-md bg-muted px-4 py-5 shadow-md">
       <div className="flex justify-center gap-3">
         {([
           ["reservation", "Reservation number"],
@@ -138,8 +144,8 @@ export function BookingSearch() {
         </label>
       </div>
 
-      <button type="submit" className="w-full rounded-full border border-foreground bg-brand-magenta py-2 font-bold">
-        Search
+      <button type="submit" disabled={searching} className="w-full disabled:opacity-70 rounded-full border border-foreground bg-brand-magenta py-2 font-bold">
+        {searching ? "Searching..." : "Search"}
       </button>
       {notFound && (
         <p role="alert" className="rounded-md border border-booking-error bg-booking-error/20 px-3 py-2 text-center text-sm">

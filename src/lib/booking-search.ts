@@ -8,24 +8,27 @@ export type BookingSearchInput = {
   lastName: string;
 };
 
+export type FlightSegment = {
+  direction: string;
+  headerDate: string;
+  number: string;
+  fromCity: string;
+  toCity: string;
+  departure: string;
+  arrival: string;
+};
+
 export type Booking = {
   reference: string;
   status: string;
   from: string;
   to: string;
-  fromCity: string;
-  toCity: string;
   dateSummary: string;
   adults: number;
   tripType: string;
+  currency: string;
   total: string;
-  flight: {
-    direction: string;
-    headerDate: string;
-    number: string;
-    departure: string;
-    arrival: string;
-  };
+  flights: FlightSegment[];
   passenger: {
     name: string;
     fare: string;
@@ -35,32 +38,109 @@ export type Booking = {
   };
 };
 
-export const demoBooking: Booking = {
-  reference: "O0ZIBD",
-  status: "Issued",
-  from: "MYT",
-  to: "MDL",
-  fromCity: "Myitkyina",
-  toCity: "Mandalay",
-  dateSummary: "18 December 2025",
-  adults: 1,
-  tripType: "One way",
-  total: "611,000",
-  flight: {
-    direction: "Outbound",
-    headerDate: "Thu 18 December 12:05",
-    number: "ST 813",
-    departure: "Thu 18 December 2025 12:05 - Myitkyina",
-    arrival: "Thu 18 December 2025 13:15 - Mandalay",
-  },
-  passenger: {
-    name: "MYO Mr. CHIT",
-    fare: "470,000",
-    taxes: "141,000",
-    total: "611,000",
-    ticketNumber: "3632416461632",
-  },
+/** Row shape as stored in the bookings table. */
+export type BookingRow = {
+  reference: string;
+  status: string;
+  trip_type: string;
+  out_departure_city: string;
+  out_arrival_city: string;
+  out_departure_date: string;
+  out_departure_time: string;
+  out_arrival_date: string;
+  out_arrival_time: string;
+  out_airline: string;
+  out_flight_number: string;
+  ret_departure_city: string | null;
+  ret_arrival_city: string | null;
+  ret_departure_date: string | null;
+  ret_departure_time: string | null;
+  ret_arrival_date: string | null;
+  ret_arrival_time: string | null;
+  ret_airline: string | null;
+  ret_flight_number: string | null;
+  passenger_name: string;
+  ticket_number: string;
+  fare: number;
+  taxes: number;
+  total_amount: number;
+  currency: string;
+  passenger_count: number;
 };
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function parseDate(value: string) {
+  const [y, m, d] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1));
+  return { weekday: WEEKDAYS[date.getUTCDay()], day: date.getUTCDate(), month: MONTHS[date.getUTCMonth()], year: date.getUTCFullYear() };
+}
+
+/** "Myitkyina (MYT)" -> { name: "Myitkyina", code: "MYT" } */
+export function splitCity(value: string) {
+  const match = value.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if (match) return { name: match[1]!.trim(), code: match[2]!.trim().toUpperCase() };
+  const name = value.trim();
+  return { name, code: name.slice(0, 3).toUpperCase() };
+}
+
+export function formatAmount(value: number) {
+  return Math.round(Number(value) || 0).toLocaleString("en-US");
+}
+
+function segment(direction: string, depCity: string, arrCity: string, depDate: string, depTime: string, arrDate: string, arrTime: string, flightNo: string): FlightSegment {
+  const dep = parseDate(depDate);
+  const arr = parseDate(arrDate);
+  const from = splitCity(depCity).name;
+  const to = splitCity(arrCity).name;
+  return {
+    direction,
+    headerDate: `${dep.weekday} ${dep.day} ${dep.month} ${depTime}`,
+    number: flightNo,
+    fromCity: from,
+    toCity: to,
+    departure: `${dep.weekday} ${dep.day} ${dep.month} ${dep.year} ${depTime} - ${from}`,
+    arrival: `${arr.weekday} ${arr.day} ${arr.month} ${arr.year} ${arrTime} - ${to}`,
+  };
+}
+
+export function bookingFromRow(row: BookingRow): Booking {
+  const isReturn = row.trip_type === "Round Trip" && Boolean(row.ret_departure_date && row.ret_flight_number);
+  const flights = [
+    segment("Outbound", row.out_departure_city, row.out_arrival_city, row.out_departure_date, row.out_departure_time, row.out_arrival_date, row.out_arrival_time, row.out_flight_number),
+  ];
+  if (isReturn) {
+    flights.push(
+      segment("Return", row.ret_departure_city ?? row.out_arrival_city, row.ret_arrival_city ?? row.out_departure_city, row.ret_departure_date!, row.ret_departure_time ?? "", row.ret_arrival_date ?? row.ret_departure_date!, row.ret_arrival_time ?? "", row.ret_flight_number!),
+    );
+  }
+  const out = parseDate(row.out_departure_date);
+  let dateSummary = `${out.day} ${out.month} ${out.year}`;
+  if (isReturn) {
+    const ret = parseDate(row.ret_departure_date!);
+    dateSummary += ` - ${ret.day} ${ret.month} ${ret.year}`;
+  }
+  return {
+    reference: row.reference,
+    status: row.status,
+    from: splitCity(row.out_departure_city).code,
+    to: splitCity(row.out_arrival_city).code,
+    dateSummary,
+    adults: row.passenger_count,
+    tripType: isReturn ? "Round trip" : "One way",
+    currency: row.currency,
+    total: formatAmount(row.total_amount),
+    flights,
+    passenger: {
+      name: row.passenger_name,
+      fare: formatAmount(row.fare),
+      taxes: formatAmount(row.taxes),
+      total: formatAmount(row.total_amount),
+      ticketNumber: row.ticket_number,
+    },
+  };
+}
 
 const lastNameSchema = z
   .string()
@@ -118,12 +198,3 @@ export function validateBookingSearch(input: BookingSearchInput) {
   return { success: false as const, errors };
 }
 
-export function findDemoBooking(input: BookingSearchInput): Booking | null {
-  const number = input.number.trim().toUpperCase();
-  const lastName = input.lastName.trim().toUpperCase();
-
-  if (lastName !== "CHIT") return null;
-  if (input.mode === "reservation" && number === demoBooking.reference) return demoBooking;
-  if (input.mode === "ticket" && number === demoBooking.passenger.ticketNumber) return demoBooking;
-  return null;
-}
