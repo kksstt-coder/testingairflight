@@ -4,6 +4,7 @@ import type { Session } from "@supabase/supabase-js";
 
 import logo from "@/assets/logo.png";
 import { AdminBookingForm } from "@/components/admin-booking-form";
+import { AdminBookingList } from "@/components/admin-booking-list";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/adminlogin-007")({
@@ -49,11 +50,24 @@ function AdminPage() {
         ) : isAdmin === null ? (
           <p className="text-center text-sm">Checking access...</p>
         ) : isAdmin ? (
-          <AdminBookingForm />
+          <AdminPanel />
         ) : (
           <p role="alert" className="rounded-md bg-booking-error/20 p-4 text-center">This account does not have admin access.</p>
         )}
       </main>
+    </div>
+  );
+}
+
+function AdminPanel() {
+  const [tab, setTab] = useState<"add" | "list">("list");
+  const btn = (t: "add" | "list", label: string) => (
+    <button type="button" onClick={() => setTab(t)} aria-pressed={tab === t} className={`flex-1 rounded-full border border-foreground py-2 font-bold ${tab === t ? "bg-brand-magenta" : "bg-background"}`}>{label}</button>
+  );
+  return (
+    <div className="space-y-5">
+      <div className="flex gap-2">{btn("list", "Check / Edit Bookings")}{btn("add", "Add Booking")}</div>
+      {tab === "add" ? <AdminBookingForm /> : <AdminBookingList />}
     </div>
   );
 }

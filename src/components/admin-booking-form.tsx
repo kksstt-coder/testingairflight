@@ -45,8 +45,16 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export function AdminBookingForm() {
-  const [values, setValues] = useState<Record<string, string>>(initial);
+export type BookingRow = Record<string, string | number | null> & { id: string };
+
+function toValues(row: BookingRow): Record<string, string> {
+  const out: Record<string, string> = { ...initial };
+  for (const [k, val] of Object.entries(row)) if (val !== null && k !== "id") out[k] = String(val);
+  return out;
+}
+
+export function AdminBookingForm({ booking, onDone }: { booking?: BookingRow; onDone?: () => void } = {}) {
+  const [values, setValues] = useState<Record<string, string>>(() => (booking ? toValues(booking) : initial));
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const set = (key: string) => (v: string) => setValues((cur) => ({ ...cur, [key]: v }));
@@ -61,7 +69,7 @@ export function AdminBookingForm() {
     const num = (k: string) => Number(v(k).replace(/,/g, "")) || 0;
     const ret = (k: string) => (roundTrip ? v(k).trim() || null : null);
     setSaving(true);
-    const { error } = await supabase.from("bookings").insert({
+    const payload = {
       reference: v("reference").trim().toUpperCase(),
       status: v("status"),
       trip_type: v("trip_type"),
@@ -89,19 +97,26 @@ export function AdminBookingForm() {
       total_amount: num("total_amount"),
       currency: v("currency").trim().toUpperCase() || "MMK",
       passenger_count: Math.max(1, Math.round(num("passenger_count"))),
-    });
+    };
+    const { error } = booking
+      ? await supabase.from("bookings").update(payload).eq("id", booking.id)
+      : await supabase.from("bookings").insert(payload);
     setSaving(false);
     if (error) {
       const duplicate = error.code === "23505";
       return setMessage({ ok: false, text: duplicate ? "This Booking Reference or Ticket Number already exists." : "Could not save the booking. Please check the fields." });
     }
-    setMessage({ ok: true, text: `Booking ${v("reference").trim().toUpperCase()} saved.` });
+    setMessage({ ok: true, text: `Booking ${v("reference").trim().toUpperCase()} ${booking ? "updated" : "saved"}.` });
+    if (booking) return onDone?.();
     setValues(initial);
   }
 
   return (
     <form onSubmit={(e) => void save(e)} className="space-y-5">
-      <h1 className="text-2xl font-bold">Add Booking</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">{booking ? "Edit Booking" : "Add Booking"}</h1>
+        {booking && <button type="button" onClick={onDone} className="text-sm font-bold underline">Cancel</button>}
+      </div>
       <Section title="Booking">
         <Input field={{ key: "reference", label: "Booking Reference", placeholder: "O0ZIBD" }} value={v("reference")} onChange={set("reference")} />
         <label className="block text-sm">
@@ -141,7 +156,7 @@ export function AdminBookingForm() {
         <p role="alert" className={`rounded-md p-3 text-sm font-bold ${message.ok ? "bg-brand-lime" : "bg-booking-error/20"}`}>{message.text}</p>
       )}
       <button type="submit" disabled={saving} className="w-full rounded-full border border-foreground bg-brand-magenta py-3 font-bold disabled:opacity-70">
-        {saving ? "Saving..." : "Save Booking"}
+        {saving ? "Saving..." : booking ? "Update Booking" : "Save Booking"}
       </button>
     </form>
   );
