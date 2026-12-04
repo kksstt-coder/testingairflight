@@ -3,12 +3,12 @@ import { useState } from "react";
 import { Plane, Settings, Menu } from "lucide-react";
 import { FlightForm } from "@/components/flight-form";
 import { BookingSearch } from "@/components/booking-search";
-import logo from "@/assets/logo.png.asset.json";
-import s1 from "@/assets/slide_3157.jpg.asset.json";
-import i1 from "@/assets/info_3146.jpg.asset.json";
-import i2 from "@/assets/info_3147.jpg.asset.json";
-import i3 from "@/assets/info_3148.jpg.asset.json";
-import i4 from "@/assets/info_3149.jpg.asset.json";
+import logo from "@/assets/logo.png";
+import s1 from "@/assets/slide_3157.jpg";
+import i1 from "@/assets/info_3146.jpg";
+import i2 from "@/assets/info_3147.jpg";
+import i3 from "@/assets/info_3148.jpg";
+import i4 from "@/assets/info_3149.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,7 +36,7 @@ function Index() {
 
       <header className="px-4 pt-4 md:px-10">
         <div className="flex items-center justify-between gap-3">
-          <img src={logo.url} alt="Air Thanlwin — Safe Wings to Fly" className="h-14 w-auto min-w-0 md:h-20" />
+          <img src={logo} alt="Air Thanlwin — Safe Wings to Fly" className="h-14 w-auto min-w-0 md:h-20" />
           <button aria-label="Menu" className="shrink-0 p-1">
             <Menu className="h-7 w-7" />
           </button>
@@ -58,7 +58,7 @@ function Index() {
       </header>
 
       <section className="relative">
-        <img src={s1.url} alt="Air Thanlwin aircraft" className="aspect-[1903/650] w-full object-cover" />
+        <img src={s1} alt="Air Thanlwin aircraft" className="aspect-[1903/650] w-full object-cover" />
         <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
           {[0, 1, 2, 3].map((i) => (
             <span key={i} className={`h-2.5 w-2.5 rounded-full ${i === 0 ? "bg-blue-500" : "bg-foreground/80"}`} />
@@ -99,10 +99,10 @@ function Index() {
       <div className="bg-[#f4ecec] px-10 pb-20 pt-24">
         <div className="mx-auto max-w-2xl space-y-14">
           {[{ img: i1, alt: "Passenger notice" }, { img: i2, alt: "Online booking" }, { img: i3, alt: "Checked baggage for Myitkyina" }].map(({ img, alt }) => (
-            <img key={alt} src={img.url} alt={alt} loading="lazy" className="w-full shadow-[10px_10px_0_rgba(0,0,0,0.12)]" />
+            <img key={alt} src={img} alt={alt} loading="lazy" className="w-full shadow-[10px_10px_0_rgba(0,0,0,0.12)]" />
           ))}
           <h2 className="pt-16 text-center text-4xl font-bold text-foreground/80">ATL Information</h2>
-          <img src={i4.url} alt="ATL Information" loading="lazy" className="mx-auto w-[88%] shadow-[10px_10px_0_rgba(0,0,0,0.12)]" />
+          <img src={i4} alt="ATL Information" loading="lazy" className="mx-auto w-[88%] shadow-[10px_10px_0_rgba(0,0,0,0.12)]" />
           <h2 className="text-center text-4xl font-bold text-foreground/80">Website Booking Procedure</h2>
           <iframe src="https://www.youtube.com/embed/U7JmtO61jNE" title="Website Booking Procedure" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="aspect-video w-full" />
         </div>

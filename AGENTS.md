@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep flight trip-mode presentation in a shared FlightForm with reusable airport and date rows, so the three layouts stay consistent without adding booking-service logic.
+- Store app media as local files imported directly from `src/assets/`, not CDN pointers, so every Git-based deployment includes the images.

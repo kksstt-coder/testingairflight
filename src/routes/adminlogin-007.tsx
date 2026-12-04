@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 
-import logo from "@/assets/logo.png.asset.json";
+import logo from "@/assets/logo.png";
 import { AdminBookingForm } from "@/components/admin-booking-form";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -36,7 +36,7 @@ function AdminPage() {
   return (
     <div className="min-h-screen bg-muted">
       <header className="flex h-11 items-center justify-between border-b border-booking-header-border bg-linear-to-b from-background to-booking-header px-4">
-        <img src={logo.url} alt="Air Thanlwin" width={362} height={90} className="h-9 w-auto" />
+        <img src={logo} alt="Air Thanlwin" width={362} height={90} className="h-9 w-auto" />
         {session && (
           <button type="button" onClick={() => void supabase.auth.signOut()} className="text-sm font-bold underline">
             Sign out

@@ -3,7 +3,7 @@ import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { z } from "zod";
 
 import { BookingResult } from "@/components/booking-result";
-import logo from "@/assets/logo.png.asset.json";
+import logo from "@/assets/logo.png";
 import { lookupBooking } from "@/lib/booking.functions";
 
 const bookingResultSearchSchema = z.object({
@@ -44,7 +44,7 @@ function BookingResultPage() {
     <div className="min-h-screen bg-background">
       <header className="flex h-11 items-center justify-center border-b border-booking-header-border bg-linear-to-b from-background to-booking-header">
         <img
-          src={logo.url}
+          src={logo}
           alt="Air Thanlwin — Safe Wings to Fly"
           width={362}
           height={90}
