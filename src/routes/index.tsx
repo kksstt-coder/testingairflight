@@ -4,7 +4,7 @@ import { Plane, Settings, Menu } from "lucide-react";
 import { FlightForm } from "@/components/flight-form";
 import { BookingSearch } from "@/components/booking-search";
 import logo from "@/assets/logo.png";
-import s1 from "@/assets/slide_3157.jpg";
+import { BannerSlider } from "@/components/banner-slider";
 import i1 from "@/assets/info_3146.jpg";
 import i2 from "@/assets/info_3147.jpg";
 import i3 from "@/assets/info_3148.jpg";
@@ -57,14 +57,7 @@ function Index() {
         </div>
       </header>
 
-      <section className="relative">
-        <img src={s1} alt="Air Thanlwin aircraft" className="aspect-[1903/650] w-full object-cover" />
-        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i} className={`h-2.5 w-2.5 rounded-full ${i === 0 ? "bg-blue-500" : "bg-foreground/80"}`} />
-          ))}
-        </div>
-      </section>
+      <BannerSlider />
 
       <section className="mx-auto max-w-md px-10 py-16">
         <div className="flex">
